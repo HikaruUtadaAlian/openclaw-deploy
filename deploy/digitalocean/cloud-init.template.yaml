@@ -1,0 +1,15 @@
+﻿#cloud-config
+write_files:
+  - path: /root/openclaw-deploy.env
+    permissions: '0600'
+    owner: root:root
+    content: |
+      OPENCLAW_GITHUB_REPO=https://github.com/HikaruUtadaAlian/openclaw-deploy.git
+      OPENCLAW_GITHUB_BRANCH=main
+      OPENCLAW_REPO_DIR=/opt/openclaw
+      OPENCLAW_BUNDLE_PASSPHRASE=REPLACE_WITH_YOUR_BUNDLE_PASSPHRASE
+
+runcmd:
+  - [ bash, -lc, "set -euo pipefail; source /root/openclaw-deploy.env; export DEBIAN_FRONTEND=noninteractive; apt-get update && apt-get install -y git; if [ -d \"$OPENCLAW_REPO_DIR/.git\" ]; then rm -rf \"$OPENCLAW_REPO_DIR\"; fi; git clone --depth 1 --branch \"$OPENCLAW_GITHUB_BRANCH\" \"$OPENCLAW_GITHUB_REPO\" \"$OPENCLAW_REPO_DIR\"; cd \"$OPENCLAW_REPO_DIR\"; export OPENCLAW_BUNDLE_PASSPHRASE; bash deploy/digitalocean/bootstrap.sh | tee /var/log/openclaw-bootstrap.log" ]
+
+final_message: "OpenClaw bootstrap finished. Check /var/log/openclaw-bootstrap.log if needed."

@@ -1,0 +1,18 @@
+packages:
+  - .
+  - ui
+  - packages/*
+  - extensions/*
+
+offline: false
+
+onlyBuiltDependencies:
+  - '@lydell/node-pty'
+  - '@matrix-org/matrix-sdk-crypto-nodejs'
+  - '@napi-rs/canvas'
+  - '@whiskeysockets/baileys'
+  - authenticate-pam
+  - esbuild
+  - node-llama-cpp
+  - protobufjs
+  - sharp
